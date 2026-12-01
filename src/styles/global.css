@@ -1,1 +1,89 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource/instrument-serif";
+@import "@fontsource-variable/geist-mono";
+
+/* Palette. Contrast notes (vs WCAG 4.5:1 for text):
+   sage on slate 5.5 ok | mid on slate 3.2 FAIL | mid on paper 3.6 FAIL | sage on deep 3.5 FAIL
+   => mid green is decorative only (borders, rules); never use it for text. */
+:root {
+  --sage: #9cb080;
+  --mid: #618764;
+  --deep: #2b5748;
+  --slate: #273338;
+  --paper: #eef1e6;
+
+  /* light theme */
+  --bg: var(--paper);
+  --fg: var(--slate);
+  --muted: #4a5a52;
+  --accent: var(--deep); /* text-safe accent: 7.2 on paper */
+  --surface: #e1e7d4;
+  --frame: var(--sage);
+  --card: var(--paper);
+  --card-fg: var(--slate);
+}
+
+:root[data-theme="dark"] {
+  --bg: var(--slate);
+  --fg: #f2f4ec;
+  --muted: #b4bfa5;
+  --accent: var(--sage); /* 5.5 on slate */
+  --surface: var(--deep); /* fg on deep 7.4 */
+  --frame: var(--sage);
+  --card: var(--paper);
+  --card-fg: var(--slate);
+}
+
+@theme inline {
+  --color-sage: var(--sage);
+  --color-mid: var(--mid);
+  --color-deep: var(--deep);
+  --color-slate: var(--slate);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-frame: var(--frame);
+  --color-card: var(--card);
+  --color-card-fg: var(--card-fg);
+  --font-sans: "Inter Tight Variable", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+html {
+  background: var(--frame);
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+  min-height: 100vh;
+  margin: clamp(0.5rem, 2vw, 1.5rem); /* the colored frame */
+  min-height: calc(100vh - 2 * clamp(0.5rem, 2vw, 1.5rem));
+  border-radius: 1rem;
+}
+
+a {
+  @apply text-accent underline underline-offset-4;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
