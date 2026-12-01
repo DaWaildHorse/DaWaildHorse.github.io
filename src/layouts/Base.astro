@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
 const { title, description = '' } = Astro.props;
 const nav = [['Projects', '/projects'], ['Research', '/research'], ['Blog', '/blog'], ['About', '/about']];
 ---
@@ -12,13 +13,22 @@ const nav = [['Projects', '/projects'], ['Research', '/research'], ['Blog', '/bl
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <!-- set theme before paint to avoid a flash -->
+    <script is:inline>
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
   </head>
   <body>
-    <header>
-      <a href="/">Home</a>
-      <nav>{nav.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+    <header class="flex items-center justify-between gap-4 p-6">
+      <a href="/" class="font-sans font-bold no-underline text-fg">Home</a>
+      <nav class="flex items-center gap-6 font-mono text-sm">
+        {nav.map(([label, href]) => <a href={href}>{label}</a>)}
+        <ThemeToggle />
+      </nav>
     </header>
-    <main><slot /></main>
-    <footer>[TODO: footer]</footer>
+    <main class="px-6 pb-12"><slot /></main>
+    <footer class="p-6 font-mono text-sm text-muted">[TODO: footer]</footer>
   </body>
 </html>
