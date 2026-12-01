@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const items = (await getCollection('research')).sort((a, b) => +b.data.date - +a.data.date);
+---
+
+<Base title="Research">
+  <h1>Research</h1>
+  <ul>
+    {items.map((i) => <li><a href={`/research/${i.id}`}>{i.data.title}</a> — {i.data.abstract}</li>)}
+  </ul>
+</Base>

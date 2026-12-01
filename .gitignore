@@ -1,0 +1,33 @@
+node_modules/
+
+dist/
+.astro/
+
+
+.env
+.env.*
+!.env.example
+
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+.claude/settings.local.json
+CLAUDE.md
+# Misc
+*.tsbuildinfo
+coverage/
+
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
