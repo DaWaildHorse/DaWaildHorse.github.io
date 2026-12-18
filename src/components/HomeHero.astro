@@ -1,0 +1,190 @@
+---
+const topics = ['agents', 'rag', 'vision', 'diarization'];
+---
+
+<section class="cover" aria-labelledby="cover-title">
+  <p class="cover-label font-mono">Portfolio <span aria-hidden="true">/</span> Work &amp; research</p>
+
+  <div class="masthead">
+    <h1 id="cover-title">Applied <em>intelligence.</em></h1>
+    <ul class="topics font-mono" aria-label="Topics" role="list">
+      {topics.map((topic) => <li><span aria-hidden="true">/</span>{topic}</li>)}
+    </ul>
+  </div>
+
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="intro-copy">
+      <p class="intro-label font-mono">Introduction</p>
+      <h2 id="intro-title">Andre Duhamel</h2>
+      <p class="intro-text">A portfolio of projects and research in AI, from language agents and retrieval to computer vision and speaker diarization.</p>
+      <a class="cta" href="/projects/">Explore projects <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="monogram" aria-hidden="true">
+      <span>AD</span>
+    </div>
+  </section>
+</section>
+
+<style>
+  .cover {
+    --cover-bg: var(--deep);
+    --cover-detail: var(--paper);
+    container-type: inline-size;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2.75rem);
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    background: var(--cover-bg);
+    color: var(--paper);
+  }
+
+  :global([data-theme="dark"]) .cover {
+    --cover-bg: var(--slate);
+    --cover-detail: var(--sage);
+    border-color: var(--mid);
+  }
+
+  .cover-label,
+  .topics,
+  .intro-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+
+  .cover-label {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--sage);
+    color: var(--cover-detail);
+    text-transform: uppercase;
+  }
+
+  .masthead {
+    display: grid;
+    align-items: end;
+    gap: 1.25rem;
+    padding-block: clamp(1.5rem, 4cqi, 3.75rem);
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 1.5rem + 13.5cqi, 13rem);
+    font-weight: 820;
+    letter-spacing: -0.065em;
+    line-height: 0.95;
+  }
+
+  h1 em {
+    display: block;
+    font-family: var(--font-serif);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.85rem;
+    color: var(--cover-detail);
+  }
+
+  .intro {
+    display: grid;
+    gap: clamp(1.25rem, 4cqi, 3.5rem);
+    padding: clamp(1.125rem, 3cqi, 2.75rem);
+    border-radius: 0.5rem;
+    background: var(--card);
+    color: var(--card-fg);
+  }
+
+  .intro-copy {
+    align-self: center;
+  }
+
+  .intro-label {
+    color: var(--deep);
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin-top: 0.35rem;
+    font-size: clamp(2.25rem, 5cqi, 5rem);
+    font-weight: 760;
+    letter-spacing: -0.055em;
+    line-height: 1;
+  }
+
+  .intro-text {
+    max-width: 42ch;
+    margin-top: 0.75rem;
+    font-size: clamp(1rem, 1.55cqi, 1.25rem);
+    line-height: 1.5;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 2.75rem;
+    margin-top: 1.25rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.25rem;
+    background: var(--deep);
+    color: var(--paper);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .cta:hover {
+    text-decoration: underline;
+  }
+
+  .cta:focus-visible {
+    outline-color: var(--deep);
+  }
+
+  .monogram {
+    display: grid;
+    place-items: center;
+    min-height: clamp(8rem, 18cqi, 18rem);
+    border-radius: 0.25rem;
+    background:
+      linear-gradient(var(--mid), var(--mid)) center / calc(100% - 2rem) 1px no-repeat,
+      linear-gradient(var(--mid), var(--mid)) center / 1px calc(100% - 2rem) no-repeat,
+      var(--sage);
+    color: var(--slate);
+  }
+
+  .monogram span {
+    display: grid;
+    place-items: center;
+    width: clamp(6rem, 14cqi, 14rem);
+    aspect-ratio: 1;
+    border: 1px solid var(--deep);
+    border-radius: 50%;
+    background: var(--sage);
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 8cqi, 8rem);
+    line-height: 1;
+  }
+
+  @container (min-width: 38rem) {
+    .masthead {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    h1 em {
+      padding-inline-start: max(0px, 24cqi - 2rem);
+    }
+
+    .topics {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .intro {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+</style>
